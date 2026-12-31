@@ -1,4 +1,4 @@
-const out = readdirSync('/input')[0];
+const path = readdirSync('/input').join();
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
-writeFileSync('/output/' + out.slice(0, -2) + 'out', readFileSync('/input/' + out).map(x => x^32*((x|32)-97>>>0<26)))
+writeFileSync('/output/' + path.slice(0, -2) + 'out', readFileSync('/input/' + path).map(x => x^32*(26>(x|32)-97>>>0)))
